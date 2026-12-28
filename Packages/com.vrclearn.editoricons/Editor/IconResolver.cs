@@ -1,7 +1,7 @@
 // Copyright (c) 2026 VRCLearn. SPDX-License-Identifier: MIT OR Apache-2.0
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using static VRCLearn.EditorIcons.IconCatalog;
 using UnityEditor;
 using UnityEngine;
 
@@ -9,47 +9,11 @@ namespace VRCLearn.EditorIcons
 {
     public static class IconResolver
     {
-        private static readonly Dictionary<Type, List<Rule>> Rules = new Dictionary<Type, List<Rule>>();
         private static Dictionary<Type, MonoScript> scripts;
-
-        private sealed class Rule
-        {
-            internal string guid;
-            internal long fileId;
-            internal Func<Texture2D> draw;
-        }
 
         static IconResolver()
         {
-            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            Array.Sort(assemblies, (a, b) => string.CompareOrdinal(a.FullName, b.FullName));
-            foreach (var assembly in assemblies)
-            {
-                if (assembly.IsDynamic) continue;
-                foreach (var metadata in assembly.GetCustomAttributes<AssemblyMetadataAttribute>())
-                {
-                    if (metadata.Key != "VRCLearn.EditorIconRules" || string.IsNullOrEmpty(metadata.Value))
-                        continue;
-                    try
-                    {
-                        var method = assembly.GetType(metadata.Value)?.GetMethod("RegisterComponentRules",
-                            BindingFlags.Public | BindingFlags.Static, null,
-                            new[] { typeof(Action<Type, string, long, Func<Texture2D>>) }, null);
-                        if (method == null || method.ReturnType != typeof(void) || method.ContainsGenericParameters) continue;
-                        method.Invoke(null, new object[] { (Action<Type, string, long, Func<Texture2D>>)Add });
-                    }
-                    catch (Exception error) { Debug.LogException(error); }
-                }
-            }
             EditorApplication.projectChanged += () => scripts = null;
-        }
-
-        private static void Add(Type type, string guid, long fileId, Func<Texture2D> draw)
-        {
-            if (type == null || draw == null || (guid == null ? fileId != 0 : !Guid.TryParseExact(guid, "N", out _)))
-                throw new ArgumentException("Invalid component icon rule.");
-            if (!Rules.TryGetValue(type, out var list)) Rules.Add(type, list = new List<Rule>());
-            list.Add(new Rule { guid = guid, fileId = fileId, draw = draw });
         }
 
         // Cache script references only. The assigned icon can change without a domain reload.
@@ -107,21 +71,12 @@ namespace VRCLearn.EditorIcons
             for (; current != null; current = current.BaseType)
             {
                 if (!Rules.TryGetValue(current, out var list)) continue;
-                for (int index = 0; index < list.Count; index++)
+                foreach (var rule in list)
                 {
-                    var rule = list[index];
                     if (rule.fileId != fileId || !string.Equals(rule.guid, guid, StringComparison.OrdinalIgnoreCase))
                         continue;
-                    try
-                    {
-                        var icon = rule.draw();
-                        if (icon != null) return icon;
-                    }
-                    catch (Exception error)
-                    {
-                        list.RemoveAt(index--);
-                        Debug.LogException(error);
-                    }
+                    var icon = rule.icon.Preview(!EditorGUIUtility.isProSkin);
+                    if (icon != null) return icon;
                 }
             }
             return null;
