@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
-- Browse registered icon packs under Tools → EditorIcons and query themed artwork by pack and icon ID.
+## [1.0.0] - 2026-12-28
 
-- Share component icon discovery, script icon matching and inherited rules across Unity Editor extensions.
+### Added
+
+- Browse installed icon packs in **Tools → EditorIcons**. Search, filter, preview light and dark artwork, and copy C# references.
+- Query icons by pack and icon ID with `IconCatalog.Get`.
+- Resolve inherited component rules against the current script icon. A failed provider or preview does not disable other packs or themes.
