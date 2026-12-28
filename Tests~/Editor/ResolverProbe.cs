@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using VRCLearn.EditorIcons;
 
+[assembly: AssemblyMetadata("VRCLearn.EditorIconRules", "BrokenPack")]
 [assembly: AssemblyMetadata("VRCLearn.EditorIconRules", "ResolverProbe")]
 [assembly: AssemblyMetadata("VRCLearn.EditorIconRules", "ChildPack")]
 
@@ -60,6 +61,7 @@ public static class ResolverProbe
             Check(second, null);
             Check(EditorGUIUtility.whiteTexture, null);
             Check(null, first);
+            BrowserProbe.Run();
             Debug.Log("PASS EditorIcons resolution");
         }
         finally

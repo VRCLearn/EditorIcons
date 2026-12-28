@@ -22,16 +22,27 @@ namespace VRCLearn.EditorIcons
             internal string[] categories;
             internal bool previewOnly;
             internal Func<bool, Texture2D> draw;
-            private bool failed;
+            private double darkRetry, lightRetry;
+
+            internal void ResetFailures() => darkRetry = lightRetry = 0;
 
             internal Texture2D Preview(bool light)
             {
-                if (failed) return null;
-                try { return draw(light); }
+                ref double retry = ref (light ? ref lightRetry : ref darkRetry);
+                if (retry > 0 && EditorApplication.timeSinceStartup < retry) return null;
+                try
+                {
+                    var texture = draw(light);
+                    retry = 0;
+                    return texture;
+                }
                 catch (Exception error)
                 {
-                    failed = true;
-                    Debug.LogException(error);
+                    // Retry transient failures without logging every repaint or disabling the other theme.
+                    bool firstFailure = retry == 0;
+                    retry = EditorApplication.timeSinceStartup + 5;
+                    if (firstFailure)
+                        Debug.LogWarning($"EditorIcons: {pack.id}/{id} ({(light ? "light" : "dark")}) failed. {error}");
                     return null;
                 }
             }
@@ -59,16 +70,34 @@ namespace VRCLearn.EditorIcons
 
         static IconCatalog()
         {
+            EditorApplication.projectChanged += ResetFailures;
             var assemblies = AppDomain.CurrentDomain.GetAssemblies();
             Array.Sort(assemblies, (a, b) => string.CompareOrdinal(a.FullName, b.FullName));
             foreach (var assembly in assemblies)
             {
                 if (assembly.IsDynamic) continue;
-                foreach (var metadata in assembly.GetCustomAttributes<AssemblyMetadataAttribute>())
+                try { Discover(assembly); }
+                catch (Exception error)
                 {
-                    if (metadata.Key != "VRCLearn.EditorIconRules" || string.IsNullOrEmpty(metadata.Value)) continue;
-                    try { Register(assembly.GetType(metadata.Value, true)); }
-                    catch (Exception error) { Debug.LogException(error); }
+                    Debug.LogWarning($"EditorIcons: cannot read metadata for {assembly.FullName}. {error}");
+                }
+            }
+        }
+
+        private static void ResetFailures()
+        {
+            foreach (var entry in Entries) entry.ResetFailures();
+        }
+
+        private static void Discover(Assembly assembly)
+        {
+            foreach (var metadata in assembly.GetCustomAttributes<AssemblyMetadataAttribute>())
+            {
+                if (metadata.Key != "VRCLearn.EditorIconRules" || string.IsNullOrEmpty(metadata.Value)) continue;
+                try { Register(assembly.GetType(metadata.Value, true)); }
+                catch (Exception error)
+                {
+                    Debug.LogWarning($"EditorIcons: skipped {metadata.Value} in {assembly.FullName}. {error.GetBaseException()}");
                 }
             }
         }

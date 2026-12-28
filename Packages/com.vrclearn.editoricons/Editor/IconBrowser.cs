@@ -24,6 +24,8 @@ namespace VRCLearn.EditorIcons
         private void OnEnable()
         {
             minSize = new Vector2(440, 240);
+            // Unity can restore a stale selection after an icon pack was removed.
+            if (pack < 0 || pack > IconCatalog.Packs.Count) pack = 0;
             if (theme < 0) theme = EditorGUIUtility.isProSkin ? 0 : 1;
             packs = new[] { "All Packs" }.Concat(IconCatalog.Packs.Select(p => p.name)).ToArray();
             Filter(true);
