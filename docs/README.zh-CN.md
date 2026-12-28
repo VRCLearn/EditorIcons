@@ -4,6 +4,8 @@
 
 在 Unity 编辑器中从已安装的图标库解析组件图标。
 
+通过 **Tools → EditorIcons** 按图标名称或组件类型搜索，按图标库和分类筛选，切换尺寸与深浅主题，并复制 C# 引用。
+
 Unity 2022.3+ · Editor only
 
 在 Unity 包管理器中添加以下 Git 地址。

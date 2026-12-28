@@ -4,6 +4,8 @@
 
 在 Unity 編輯器中從已安裝的圖示庫解析元件圖示。
 
+透過 **Tools → EditorIcons** 依圖示名稱或元件類型搜尋，依圖示庫和類別篩選，切換大小及深淺主題，並複製 C# 參照。
+
 Unity 2022.3+ · Editor only
 
 在 Unity 套件管理器中新增以下 Git 網址。

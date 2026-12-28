@@ -4,6 +4,8 @@
 
 Resolve component icons from installed icon packs in the Unity Editor.
 
+Open **Tools → EditorIcons** to search by icon name or component type, filter by pack and category, compare sizes and themes, and copy C# references.
+
 Unity 2022.3+ · Editor only
 
 Add this Git URL in the Unity Package Manager.
