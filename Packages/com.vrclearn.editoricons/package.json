@@ -1,0 +1,24 @@
+{
+    "name": "com.vrclearn.editoricons",
+    "displayName": "EditorIcons",
+    "version": "1.0.0",
+    "unity": "2022.3",
+    "description": "Resolve Unity Editor component icons from installed icon packs using script icon identity and type inheritance.",
+    "author": {
+        "name": "VRCLearn",
+        "url": "https://github.com/VRCLearn",
+        "email": "vpm@vrclearn.com"
+    },
+    "license": "MIT OR Apache-2.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/VRCLearn/EditorIcons.git"
+    },
+    "documentationUrl": "https://github.com/VRCLearn/EditorIcons#readme",
+    "changelogUrl": "https://github.com/VRCLearn/EditorIcons/blob/main/CHANGELOG.md",
+    "bugs": {
+        "url": "https://github.com/VRCLearn/EditorIcons/issues"
+    },
+    "dependencies": {},
+    "vpmDependencies": {}
+}

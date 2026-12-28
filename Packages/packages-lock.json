@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.vrclearn.packagemaker": {
-      "version": "file:com.vrclearn.packagemaker",
+    "com.vrclearn.editoricons": {
+      "version": "file:com.vrclearn.editoricons",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

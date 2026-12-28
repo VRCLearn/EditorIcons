@@ -1,30 +1,12 @@
 {
-    "name": "VRCLearn Package Maker",
-    "id": "com.vrclearn.packagemaker.listing",
-    "url": "https://vrclearn.github.io/Template-VPM-Package/index.json",
+    "name": "EditorIcons",
+    "id": "com.vrclearn.editoricons.listing",
+    "url": "https://vrclearn.github.io/EditorIcons/index.json",
     "author": {
         "name": "VRCLearn",
         "url": "https://github.com/VRCLearn"
     },
-    "description": "Create VPM packages, convert Unity assets and prepare a repository for publishing.",
-    "localizations": {
-        "zh-CN": {
-            "name": "VRCLearn Package Maker",
-            "description": "创建 VPM 软件包，将 Unity 资源转换为包，并配置发布仓库。"
-        },
-        "ja-JP": {
-            "name": "VRCLearn Package Maker",
-            "description": "VPM パッケージの作成、Unity アセットの変換、公開用リポジトリの設定ができます。"
-        },
-        "zh-TW": {
-            "name": "VRCLearn Package Maker",
-            "description": "建立 VPM 套件、轉換 Unity 資源並設定發佈儲存庫。"
-        },
-        "ko-KR": {
-            "name": "VRCLearn Package Maker",
-            "description": "VPM 패키지를 만들고 Unity 에셋을 변환하고 배포 저장소를 설정합니다."
-        }
-    },
+    "description": "Resolve Unity Editor component icons from installed icon packs using script icon identity and type inheritance.",
     "bannerUrl": "website/banner.png",
     "bannerDarkUrl": "website/banner-dark.png",
     "faviconUrl": "website/favicon.png",
@@ -33,10 +15,15 @@
         "variant": "vibrant"
     },
     "githubRepos": [
-        "VRCLearn/Template-VPM-Package"
+        {
+            "repo": "VRCLearn/EditorIcons",
+            "packages": [
+                "com.vrclearn.editoricons"
+            ]
+        }
     ],
     "infoLink": {
-        "url": "https://github.com/VRCLearn/Template-VPM-Package",
+        "url": "https://github.com/VRCLearn/EditorIcons",
         "text": "Source and documentation"
     }
 }
