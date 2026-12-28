@@ -1,0 +1,1 @@
+Copy the C# files into Assets in a disposable Unity project, preserving the Editor folder. Install EditorIcons and run Unity with `-batchmode -quit -executeMethod ResolverProbe.Run`. The probe assigns icons to its own script and deletes its temporary textures after the test.

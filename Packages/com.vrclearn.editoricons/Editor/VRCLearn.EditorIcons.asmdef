@@ -1,0 +1,8 @@
+{
+    "name": "VRCLearn.EditorIcons",
+    "rootNamespace": "VRCLearn.EditorIcons",
+    "includePlatforms": [
+        "Editor"
+    ],
+    "references": []
+}
